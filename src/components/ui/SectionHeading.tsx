@@ -1,38 +1,27 @@
+// Every section opens the same way (number + label, title, one short line),
+// so spacing and rhythm are identical down the page.
 export function SectionHeading({
-  eyebrow,
+  number,
+  label,
   title,
   description,
-  align = "left",
-  className = "",
 }: {
-  eyebrow?: string;
+  number: string;
+  label: string;
   title: string;
   description?: string;
-  align?: "left" | "center";
-  className?: string;
 }) {
-  const alignCls = align === "center" ? "items-center text-center" : "items-start text-left";
-
   return (
-    <div className={`flex flex-col ${alignCls} ${className}`}>
-      {eyebrow && (
-        <div className="mb-3 flex items-center gap-2">
-          <span className="h-px w-8 bg-accent" aria-hidden="true" />
-          <span className="font-mono text-caption uppercase tracking-[0.15em] text-accent">
-            {eyebrow}
-          </span>
-        </div>
-      )}
-      <h2 className="text-h1 font-semibold text-text">{title}</h2>
-      <span
-        className="mt-3 block h-0.5 w-16 rounded-full bg-gradient-to-r from-accent to-accent-cyan"
-        aria-hidden="true"
-      />
-      {description && (
-        <p className="mt-5 max-w-prose text-body-lg text-text-muted">
-          {description}
+    <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-10">
+      <div>
+        <p className="flex items-center gap-3 font-mono text-caption uppercase tracking-[0.18em] text-text-muted">
+          <span className="text-accent">{number}</span>
+          <span className="h-px w-8 bg-border-hover" aria-hidden="true" />
+          {label}
         </p>
-      )}
+        <h2 className="mt-3 font-display text-h1 font-medium text-text">{title}</h2>
+      </div>
+      {description && <p className="max-w-sm text-balance text-body text-text-muted md:text-right">{description}</p>}
     </div>
   );
 }

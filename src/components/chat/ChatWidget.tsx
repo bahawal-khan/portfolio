@@ -40,14 +40,23 @@ export function ChatWidget() {
   const [nudging, setNudging] = useState(false);
 
   useEffect(() => {
-    const visited = window.localStorage.getItem("chatbot-visited");
+    let visited = true;
+    try {
+      visited = Boolean(window.localStorage.getItem("chatbot-visited"));
+      if (!visited) window.localStorage.setItem("chatbot-visited", "1");
+    } catch {
+      // storage blocked — skip the first-visit animation
+    }
     if (visited) return;
-    window.localStorage.setItem("chatbot-visited", "1");
-    setShowEntrance(true);
-    setNudging(true);
+    // Deferred a tick so state updates are not synchronous inside the effect.
+    const startTimer = setTimeout(() => {
+      setShowEntrance(true);
+      setNudging(true);
+    }, 0);
     const enterTimer = setTimeout(() => setShowEntrance(false), 550);
     const nudgeTimer = setTimeout(() => setNudging(false), 3500);
     return () => {
+      clearTimeout(startTimer);
       clearTimeout(enterTimer);
       clearTimeout(nudgeTimer);
     };
@@ -90,27 +99,45 @@ export function ChatWidget() {
     setThinking(true);
     setStreamingId(assistantId);
 
+    // Tokens can arrive in one burst, so reveal them at a steady typing pace.
     let gotFirstToken = false;
+    let queue = "";
+    let streamEnded = false;
+    const finish = () => {
+      window.clearInterval(timer);
+      setThinking(false);
+      setStreamingId(null);
+    };
+    const timer = window.setInterval(() => {
+      if (queue.length > 0) {
+        const n = Math.max(2, Math.ceil(queue.length / 30));
+        const piece = queue.slice(0, n);
+        queue = queue.slice(n);
+        setMessages((prev) => prev.map((m) => (m.id === assistantId ? { ...m, content: m.content + piece } : m)));
+      } else if (streamEnded) {
+        finish();
+      }
+    }, 20);
+
     await streamChat(text, {
       onToken: (token) => {
         if (!gotFirstToken) {
           gotFirstToken = true;
           setThinking(false);
         }
-        setMessages((prev) =>
-          prev.map((m) => (m.id === assistantId ? { ...m, content: m.content + token } : m))
-        );
+        queue += token;
       },
       onDone: () => {
-        setThinking(false);
-        setStreamingId(null);
+        streamEnded = true;
       },
       onError: (message) => {
-        setThinking(false);
-        setStreamingId(null);
+        const rest = queue;
+        queue = "";
+        streamEnded = true;
+        finish();
         setMessages((prev) =>
           prev.map((m) =>
-            m.id === assistantId ? { ...m, content: m.content || message || UNAVAILABLE_TEXT } : m
+            m.id === assistantId ? { ...m, content: m.content + rest || message || UNAVAILABLE_TEXT } : m
           )
         );
       },
@@ -210,15 +237,6 @@ export function ChatWidget() {
               {messages.map((m) => (
                 <ChatMessageBubble key={m.id} message={m} streaming={m.id === streamingId} />
               ))}
-              {thinking && (
-                <div className="flex justify-start">
-                  <div className="flex items-center gap-1 rounded-lg rounded-bl-sm border border-border bg-bg-elevated-2 px-3.5 py-2.5">
-                    <span className="h-1.5 w-1.5 animate-[blink_1s_steps(1)_infinite] rounded-full bg-text-faint" />
-                    <span className="h-1.5 w-1.5 animate-[blink_1s_steps(1)_infinite] rounded-full bg-text-faint [animation-delay:0.2s]" />
-                    <span className="h-1.5 w-1.5 animate-[blink_1s_steps(1)_infinite] rounded-full bg-text-faint [animation-delay:0.4s]" />
-                  </div>
-                </div>
-              )}
             </div>
 
             <div className="border-t border-border p-3">
@@ -238,7 +256,7 @@ export function ChatWidget() {
                   onClick={handleSend}
                   disabled={!input.trim() || busy}
                   aria-label="Send message"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent text-bg transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-accent text-on-accent transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <LuSend className="h-4 w-4" aria-hidden="true" />
                 </button>

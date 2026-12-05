@@ -1,16 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { LuFileText, LuMenu, LuX } from "react-icons/lu";
+import { useEffect, useState } from "react";
+
+// Scroll to the contact form and put the cursor in the name field.
+function goToContact(e: React.MouseEvent) {
+  e.preventDefault();
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  history.replaceState(null, "", "#contact");
+  window.setTimeout(() => document.getElementById("cf-name")?.focus({ preventScroll: true }), 700);
+}
+import { LuMenu, LuX } from "react-icons/lu";
 import { Container } from "@/components/ui/Container";
-import { navLinks, owner, resume } from "@/lib/content";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { navLinks, owner } from "@/lib/content";
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("#top");
-  const observerRef = useRef<IntersectionObserver | null>(null);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -23,157 +33,105 @@ export function Header() {
     const sections = navLinks
       .map((link) => document.getElementById(link.href.slice(1)))
       .filter((el): el is HTMLElement => el !== null);
-
     if (sections.length === 0) return;
-
-    observerRef.current = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
-          .filter((entry) => entry.isIntersecting)
+          .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActive(`#${visible[0].target.id}`);
-        }
+        if (visible[0]) setActive(`#${visible[0].target.id}`);
       },
       { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
     );
-
-    sections.forEach((section) => observerRef.current?.observe(section));
-    return () => observerRef.current?.disconnect();
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
-        scrolled
-          ? "border-b border-border bg-bg/80 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled || open
+          ? "border-border bg-bg/90 backdrop-blur-md"
+          : "border-transparent bg-bg/0"
       }`}
     >
-      <Container className="flex h-16 items-center justify-between">
+      <Container className="flex h-16 items-center justify-between gap-6">
         <a
           href="#top"
-          className="font-mono text-body font-medium text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className={`flex items-center gap-2.5 font-display text-h3 font-semibold text-text ${focusRing}`}
         >
-          BAHAWAL <span className="text-accent">KHAN</span>
+          <span
+            className="flex h-8 w-8 items-center justify-center rounded-md bg-text font-display text-caption font-semibold text-bg"
+            aria-hidden="true"
+          >
+            BK
+          </span>
+          <span className="hidden sm:inline">{owner.name}</span>
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               aria-current={active === link.href ? "page" : undefined}
-              className={`relative py-1 font-mono text-caption transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                active === link.href
-                  ? "text-accent"
-                  : "text-text-muted hover:text-accent"
+              className={`link-underline py-1 text-caption font-medium transition-colors ${focusRing} ${
+                active === link.href ? "text-text" : "text-text-muted hover:text-text"
               }`}
             >
               {link.label}
-              {active === link.href && (
-                <span className="absolute -bottom-[1px] left-0 h-px w-full bg-accent" aria-hidden="true" />
-              )}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
           <a
-            href={owner.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-            className="text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            href="#contact"
+            onClick={goToContact}
+            className={`hidden rounded-md border border-text px-4 py-2 text-caption font-medium text-text transition-all duration-200 hover:bg-text hover:text-bg sm:inline-block ${focusRing}`}
           >
-            <FaGithub className="h-5 w-5" />
+            Hire me
           </a>
-          <a
-            href={owner.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-            className="text-text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label="Toggle navigation menu"
+            onClick={() => setOpen((v) => !v)}
+            className={`flex h-9 w-9 items-center justify-center rounded-md border border-border text-text transition-colors hover:border-accent hover:text-accent lg:hidden ${focusRing}`}
           >
-            <FaLinkedin className="h-5 w-5" />
-          </a>
-          <a
-            href={resume.resumeHref}
-            download
-            aria-label="Download résumé"
-            className="flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 font-mono text-caption text-text-muted transition-colors hover:border-accent-border hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <LuFileText className="h-4 w-4" aria-hidden="true" />
-            Resume
-          </a>
+            {open ? <LuX className="h-5 w-5" /> : <LuMenu className="h-5 w-5" />}
+          </button>
         </div>
-
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label="Toggle navigation menu"
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center rounded-md border border-border text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
-        >
-          {open ? <LuX className="h-5 w-5" /> : <LuMenu className="h-5 w-5" />}
-        </button>
       </Container>
 
       {open && (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile"
-          className="border-t border-border bg-bg/95 backdrop-blur-md lg:hidden"
-        >
-          <Container className="flex flex-col gap-1 py-4">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border bg-bg lg:hidden">
+          <Container className="flex flex-col py-2">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 aria-current={active === link.href ? "page" : undefined}
-                className={`rounded-md px-2 py-2.5 font-mono text-body transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  active === link.href
-                    ? "bg-bg-elevated text-accent"
-                    : "text-text-muted hover:bg-bg-elevated hover:text-accent"
+                className={`border-b border-border py-4 font-display text-h3 transition-colors ${focusRing} ${
+                  active === link.href ? "text-accent" : "text-text hover:text-accent"
                 }`}
               >
                 {link.label}
               </a>
             ))}
-
-            <div className="mt-3 flex items-center gap-4 border-t border-border px-2 pt-4">
-              <a
-                href={owner.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                className="text-text-muted transition-colors hover:text-accent"
-                onClick={() => setOpen(false)}
-              >
-                <FaGithub className="h-5 w-5" />
-              </a>
-              <a
-                href={owner.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="text-text-muted transition-colors hover:text-accent"
-                onClick={() => setOpen(false)}
-              >
-                <FaLinkedin className="h-5 w-5" />
-              </a>
-              <a
-                href={resume.resumeHref}
-                download
-                className="flex items-center gap-1.5 font-mono text-caption text-text-muted transition-colors hover:text-accent"
-                onClick={() => setOpen(false)}
-              >
-                <LuFileText className="h-4 w-4" aria-hidden="true" />
-                Resume
-              </a>
-            </div>
+            <a
+              href="#contact"
+              onClick={(e) => {
+                setOpen(false);
+                goToContact(e);
+              }}
+              className="my-4 rounded-md bg-text py-3 text-center text-body font-medium text-bg"
+            >
+              Hire me
+            </a>
           </Container>
         </nav>
       )}

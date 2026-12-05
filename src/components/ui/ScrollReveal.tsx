@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 export function ScrollReveal({
   children,
   delay = 0,
-  y = 16,
+  y = 24,
   x = 0,
   className = "",
   once = true,
@@ -23,7 +23,7 @@ export function ScrollReveal({
       initial={{ opacity: 0, y, x }}
       whileInView={{ opacity: 1, y: 0, x: 0 }}
       viewport={{ once, margin: "-60px" }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

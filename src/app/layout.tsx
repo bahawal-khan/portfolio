@@ -1,48 +1,87 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import { siteMeta } from "@/lib/content";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--f-body",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  variable: "--f-display",
   subsets: ["latin"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+  variable: "--f-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
+function resolveSiteUrl(): string {
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL?.trim(),
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL!.trim()}`
+      : undefined,
+  ];
+  for (const c of candidates) {
+    if (!c) continue;
+    try {
+      return new URL(c).toString();
+    } catch {
+      /* ignore invalid value, try next */
+    }
+  }
+  return "http://localhost:3000";
+}
+
+const siteUrl = resolveSiteUrl();
+
 export const metadata: Metadata = {
-  title: "Bahawal Khan — AI/ML Engineer",
-  description:
-    "AI/ML Engineer building machine learning, deep learning, NLP, generative AI, RAG, and agentic AI systems.",
-  metadataBase: new URL("https://khanova.tech"),
+  metadataBase: new URL(siteUrl),
+  title: siteMeta.title,
+  description: siteMeta.description,
   openGraph: {
-    title: "Bahawal Khan — AI/ML Engineer",
-    description:
-      "AI/ML Engineer building machine learning, deep learning, NLP, generative AI, RAG, and agentic AI systems.",
-    url: "https://khanova.tech",
+    title: siteMeta.title,
+    description: siteMeta.description,
+    url: "/",
     siteName: "Bahawal Khan Portfolio",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Bahawal Khan — AI/ML Engineer",
-    description:
-      "AI/ML Engineer building machine learning, deep learning, NLP, generative AI, RAG, and agentic AI systems.",
+    title: siteMeta.title,
+    description: siteMeta.description,
   },
 };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#111310" },
+  ],
+};
+
+// Runs before first paint so the saved (or system) theme is applied with no
+// flash of the wrong palette.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${dmSans.variable} ${fraunces.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col bg-bg text-text font-sans">
         <MotionConfig reducedMotion="user">
           {children}

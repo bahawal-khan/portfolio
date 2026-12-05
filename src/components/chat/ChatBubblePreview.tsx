@@ -25,7 +25,15 @@ export function ChatBubblePreview() {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setDismissed(window.sessionStorage.getItem(DISMISS_KEY) === "1");
+    let wasDismissed = false;
+    try {
+      wasDismissed = window.sessionStorage.getItem(DISMISS_KEY) === "1";
+    } catch {
+      // storage blocked — treat as not dismissed
+    }
+    // Deferred a tick so the state update is not synchronous inside the effect.
+    const t = setTimeout(() => setDismissed(wasDismissed), 0);
+    return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
@@ -64,7 +72,7 @@ export function ChatBubblePreview() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.96 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
-          className="chat-preview-bubble relative w-[min(230px,calc(100vw-3rem))] rounded-xl border border-border bg-[#0c1220] px-4 py-3 shadow-xl sm:w-[260px]"
+          className="chat-preview-bubble relative w-[min(230px,calc(100vw-3rem))] rounded-xl border border-border bg-[var(--chat-preview-bg)] px-4 py-3 shadow-xl sm:w-[260px]"
           role="status"
         >
           <button

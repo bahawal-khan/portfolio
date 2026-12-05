@@ -1,9 +1,11 @@
-// Client for the FastAPI + LangGraph portfolio assistant backend
-// (backend/app/main.py). Thread identity lives entirely in a server-set
+// Client for the portfolio assistant API (Next.js route handlers)
+// (src/app/api/chat/*). Thread identity lives entirely in a server-set
 // httpOnly cookie — this client never generates or sends a thread id
 // itself, it just uses `credentials: "include"` on every call.
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001";
+// Same-origin: the API lives in this Next.js app (src/app/api/*), so there is
+// no separate backend URL, no CORS and the thread cookie stays first-party.
+const API_BASE = "";
 
 export const UNAVAILABLE_TEXT =
   "The assistant is temporarily unavailable — feel free to reach out directly via the contact section.";
@@ -64,7 +66,14 @@ export async function streamChat(message: string, handlers: StreamHandlers): Pro
   }
 
   if (!res.ok || !res.body) {
-    settle(() => handlers.onError(UNAVAILABLE_TEXT));
+    let message = UNAVAILABLE_TEXT;
+    try {
+      const body = await res.json();
+      if (body && typeof body.error === "string") message = body.error;
+    } catch {
+      // non-JSON error body: keep the generic message
+    }
+    settle(() => handlers.onError(message));
     return;
   }
 

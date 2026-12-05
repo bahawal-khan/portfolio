@@ -29,8 +29,22 @@ export function ChatMessageBubble({
   if (isUser) {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-lg rounded-br-sm bg-accent px-3.5 py-2.5 text-body text-bg">
+        <div className="max-w-[85%] rounded-lg rounded-br-sm bg-accent px-3.5 py-2.5 text-body text-on-accent">
           <p className="whitespace-pre-wrap break-words">{message.content}</p>
+        </div>
+      </div>
+    );
+  }
+
+  // While the model is reasoning nothing has streamed yet: show three bouncing
+  // dots in one compact bubble instead of an empty box.
+  if (streaming && !message.content) {
+    return (
+      <div className="flex justify-start" role="status" aria-label="Assistant is thinking">
+        <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-border bg-bg-elevated-2 px-4 py-3.5">
+          <span className="typing-dot" />
+          <span className="typing-dot [animation-delay:0.15s]" />
+          <span className="typing-dot [animation-delay:0.3s]" />
         </div>
       </div>
     );
