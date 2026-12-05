@@ -1,56 +1,61 @@
+# Bahawal Khan — Full Stack AI Engineer portfolio
 
-<div align="center">
+Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · Framer Motion · Neon Postgres · Groq · Resend — deployed on Vercel.
 
-# Bahawal Khan — AI/ML Engineer Portfolio
+One deployable app: the site, the AI assistant (`/api/chat/*`) and the contact form (`/api/contact`) are all Next.js route handlers, so there is no separate backend to host.
 
-**GenAI → Agentic AI systems, built and deployed end-to-end**
+## Features
 
-[![Live Site](https://img.shields.io/badge/Live-khanova.tech-4C7DFF?style=for-the-badge)](https://khanova.tech)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
-[![LangGraph](https://img.shields.io/badge/LangGraph-Agentic%20AI-1C3C3C?style=flat-square)](https://www.langchain.com/langgraph)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square&logo=postgresql)](https://www.postgresql.org)
+- Light / dark theme (system default, saved choice, no flash on load)
+- Typing hero, scroll reveals and a consistent hover language across cards, chips and buttons
+- System Design section with real design notes and trade-offs
+- Validated, accessible contact form (honeypot + rate limiting, message stored in Postgres, emailed via Resend)
+- AI assistant grounded in `src/lib/content.ts`, streaming responses, human-in-the-loop email relay
 
-**[🔗 Visit the live site →](https://khanova.tech)**
+## Run locally
 
-</div>
+```bash
+npm install
+cp .env.example .env.local   # fill in DATABASE_URL, GROQ_API_KEY, RESEND_API_KEY
+npm run db:setup             # optional — tables are also created on first request
+npm run dev
+```
 
----
+`GET /api/health` reports which integrations are configured (booleans only).
 
-## Overview
+## Tests
 
-This isn't just a static portfolio — it's a full-stack AI application. Alongside the usual sections (About, Skills, Projects), it ships with a **grounded, tool-using AI assistant** that visitors can actually talk to: it answers questions about my work using retrieval-augmented generation, fetches real project links through structured tools, and can even relay a message to me by email — with a human-in-the-loop confirmation step before anything is sent.
+```bash
+npm test               # unit + security tests (Vitest)
+npm run test:security  # security tests + secret/dependency scan
+npm run build && npm run test:e2e   # browser tests (Playwright)
+```
 
-## ✨ Highlights
+Run `npx playwright install chromium` once before the browser tests.
 
-- **Interactive 3D hero** — built with React Three Fiber, with a static fallback for low-power devices and full `prefers-reduced-motion` support
-- **AI Portfolio Assistant** — a LangGraph agent with:
-  - Self-RAG grounded retrieval over a pgvector knowledge base (no hallucinated answers)
-  - A structured project-fetch tool for accurate links (GitHub, live demos, résumé)
-  - A Human-in-the-Loop **email tool** — visitors can ask it to notify me directly, with an explicit confirm step before anything sends
-  - Streaming responses (SSE) with PostgreSQL-backed conversation persistence per anonymous session
-- **Fully responsive**, scroll-animated, and built with a consistent design system from the ground up
+## Deploy to Vercel (free Hobby plan)
 
-## 🛠️ Tech Stack
+1. Create a free **Neon** project and copy the **pooled** connection string.
+2. Create a free **Groq** API key and a free **Resend** API key.
+3. Import this GitHub repo in Vercel (framework: Next.js, no build settings to change).
+4. Add the variables from `.env.example` under *Settings → Environment Variables* (Production + Preview).
+5. Deploy, then open `/api/health` — all three flags should be `true`.
+6. Optional: attach your domain under *Settings → Domains*, and set `NEXT_PUBLIC_SITE_URL`.
 
-| Layer | Technologies |
-|---|---|
-| **Frontend** | Next.js 16, TypeScript, Tailwind CSS, React Three Fiber |
-| **Backend** | FastAPI, LangGraph, LangChain |
-| **AI / LLM** | Groq (Llama-based models), Self-RAG, HuggingFace embeddings |
-| **Database** | PostgreSQL, pgvector |
-| **Deployment** | Hostinger VPS, PM2, Nginx, Let's Encrypt |
+## Where things live
 
-## 🚀 Live Demo
+| Path | What it is |
+| --- | --- |
+| `src/lib/content.ts` | **Single source of truth** — profile, skills, projects, system-design notes. The AI assistant's knowledge is generated from it, so editing it updates both the page and the bot. |
+| `src/app/globals.css` | Theme tokens (light/dark), shared surface + hover styles |
+| `src/components/sections/*` | Page sections |
+| `src/app/api/*` | Chat, contact and health route handlers |
+| `src/lib/server/*` | Neon client + schema, rate limiting, Groq streaming client, email, assistant knowledge/persona |
+| `tests/*` | Unit, security and end-to-end tests |
 
-The site is deployed and live at **[khanova.tech](https://khanova.tech)** — feel free to explore the projects, chat with the AI assistant, or reach out through it directly.
+## Assistant design (short version)
 
-## 📄 License
-
-This project is personal portfolio work. Feel free to draw inspiration from the structure, but please don't reuse the content or branding as-is.
-
----
-
-<div align="center">
-Built by <strong>Bahawal Khan</strong> — AI/ML Engineer
-</div>
+- The knowledge base is small, so it goes straight into the prompt — no retrieval step that can miss.
+- Links and the email address may only come from the verified block; the model is instructed never to invent URLs.
+- To relay a message, the model can only *draft*. The server refuses to send until the visitor's own next message is an explicit "yes".
+- Rate limits (per thread and per IP) live in Postgres; visitor IPs are stored only as salted hashes.

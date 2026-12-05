@@ -1,58 +1,39 @@
+import type { IconType } from "react-icons";
+import { LuBriefcase, LuGraduationCap, LuLayers, LuSparkles } from "react-icons/lu";
 import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { StatsGrid } from "./StatTile";
-import { about } from "@/lib/content";
+import { aboutCards } from "@/lib/content";
 
-const quickFacts = [
-  { label: "CGPA", value: "3.06" },
-  { label: "Semester", value: "7th" },
-  { label: "Program", value: "BS CS" },
-];
+const icons: Record<(typeof aboutCards)[number]["icon"], IconType> = {
+  study: LuGraduationCap,
+  work: LuBriefcase,
+  build: LuLayers,
+  focus: LuSparkles,
+};
 
 export function About() {
   return (
-    <section id="about" className="border-b border-border py-20 sm:py-28">
+    <section id="about" className="py-20 sm:py-24">
       <Container>
-        <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-12">
-          <div>
-            <SectionHeading eyebrow="About" title={about.headline} />
-            <div className="mt-6 max-w-prose space-y-6">
-              <p className="text-body-lg text-text-muted">{about.paragraphs[0]}</p>
-              <StatsGrid stats={quickFacts} className="max-w-sm" />
-              {about.paragraphs.slice(1).map((p, i) => (
-                <p key={i} className="text-body-lg text-text-muted">
-                  {p}
-                </p>
-              ))}
-            </div>
-          </div>
+        <SectionHeading number="01" label="About" title="Who I am" description="Student, intern, and builder of AI products." />
 
-          <div className="flex flex-col items-start">
-            {about.progression.map((stage, i) => (
-              <div key={stage} className="flex items-stretch gap-4">
-                <div className="flex flex-col items-center">
-                  <ScrollReveal delay={i * 0.05} y={0}>
-                    <span
-                      className={`flex h-3 w-3 shrink-0 rounded-full ${
-                        i === about.progression.length - 1
-                          ? "bg-accent-cyan shadow-[0_0_10px_2px_rgba(34,211,238,0.5)]"
-                          : "bg-accent"
-                      }`}
-                    />
-                  </ScrollReveal>
-                  {i < about.progression.length - 1 && (
-                    <span className="my-1 w-px flex-1 bg-gradient-to-b from-accent-border to-transparent" />
-                  )}
-                </div>
-                <ScrollReveal delay={i * 0.05} y={0} className="pb-8">
-                  <span className="font-mono text-body-lg text-text">
-                    {stage}
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {aboutCards.map((c, i) => {
+            const Icon = icons[c.icon];
+            return (
+              <ScrollReveal key={c.label} delay={i * 0.07} className="h-full">
+                <div className="surface-card surface-card-interactive group h-full rounded-2xl p-6">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-muted text-accent transition-all duration-300 group-hover:rotate-6 group-hover:bg-accent group-hover:text-on-accent">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                </ScrollReveal>
-              </div>
-            ))}
-          </div>
+                  <p className="mt-5 font-mono text-caption uppercase tracking-[0.16em] text-text-faint">{c.label}</p>
+                  <h3 className="mt-1 font-display text-h3 font-medium text-text">{c.title}</h3>
+                  <p className="mt-2 text-body text-text-muted">{c.note}</p>
+                </div>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </Container>
     </section>

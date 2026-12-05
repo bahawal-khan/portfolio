@@ -1,420 +1,389 @@
-// Structured content sourced from PORTFOLIO_SPEC.md — the source of truth
-// for this rebuild. Do not invent data here: metrics, links, and copy must
-// come from the spec or be left as a clearly marked placeholder.
-import type { SkillIconKey } from "@/components/ui/SkillIcon";
+// Single source of truth for everything the site shows — and for what the
+// AI assistant is allowed to say (see src/lib/server/knowledge.ts, which is
+// generated from this file). Update a fact here and both stay in sync.
+// Facts come from the CV (public/documents/Bahawal_Khan_CV.pdf). Do not
+// invent data: metrics, links and copy must be real or clearly marked.
 
 export const owner = {
   name: "Bahawal Khan",
-  displayName: "BAHAWAL KHAN",
-  role: "AI / ML Engineer",
-  roleDisplay: "AI / ML ENGINEER",
+  displayName: "Bahawal Khan",
+  role: "Full Stack AI/ML Engineer",
+  location: "Lahore, Pakistan",
   github: "https://github.com/bahawal-khan",
-  linkedin: "https://www.linkedin.com/in/bahawal-khan-9b1124313",
+  linkedin: "https://linkedin.com/in/bahawal-khan",
   email: "khanbahawal2004@gmail.com",
-  phone: "03352691598",
+  phone: "+92 335 2691598",
   phoneHref: "tel:+923352691598",
 };
 
 export const resume = {
-  resumeHref: "/documents/resume.pdf",
+  resumeHref: "/documents/Bahawal_Khan_CV.pdf",
+  fileName: "Bahawal_Khan_CV.pdf",
+  updated: "2026",
+};
+
+export const siteMeta = {
+  title: "Bahawal Khan — Full Stack AI/ML Engineer",
+  description:
+    "Full Stack AI/ML engineer in Lahore building RAG, agentic AI and machine-learning products, with FastAPI, PostgreSQL and Next.js behind them.",
 };
 
 // ---------------------------------------------------------------------
 // Hero
 // ---------------------------------------------------------------------
 export const hero = {
-  intro: "Hi, I'm",
-  wave: "👋",
+  greeting: "Hi, I'm",
   typingLines: [
-    "I am an AI/ML Engineer",
-    "I build Machine Learning systems",
-    "I work with Deep Learning, NLP & Transformers",
-    "I build RAG applications",
-    "I develop Agentic AI systems",
+    "I build full-stack AI products.",
+    "RAG, agents and LLM evaluation.",
+    "ML models behind real APIs.",
   ],
   supportingText:
-    "Building intelligent systems that solve real-world problems.",
-  portraitSrc: "/images/portrait.png",
-  portraitAlt: "Portrait of Bahawal Khan, AI/ML Engineer",
+    "BSCS student (7th semester) at the University of Lahore. I build AI products with RAG, agents and ML models, and ship them as full-stack apps.",
+  portraitSrc: "/images/portrait.webp",
+  portraitAlt: "Portrait of Bahawal Khan",
+};
+
+// Two rows of the marquee strip under the hero.
+export const marquee = {
+  rowA: ["Python", "FastAPI", "LangChain", "LangGraph", "RAG", "MCP", "DeepEval", "LangSmith", "Scikit-learn", "XGBoost", "TensorFlow", "Keras", "Transformers"],
+  rowB: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "pgvector", "Neon", "Vercel", "Streamlit", "Pytest", "GitHub Actions", "Kafka", "Git"],
 };
 
 // ---------------------------------------------------------------------
 // About
 // ---------------------------------------------------------------------
 export const about = {
-  headline: "I build AI systems, not just models.",
+  headline: "Building AI that ships, and can be measured.",
   paragraphs: [
-    "I'm Bahawal Khan, a BS Computer Science student at the University of Lahore (UOL), currently in my 7th semester with a CGPA of 3.06. My focus is on Artificial Intelligence and Machine Learning — spanning classical machine learning, deep learning, NLP, transformers, Generative AI and Agentic AI.",
-    "Alongside AI/ML, I also have hands-on web development experience, building interfaces and APIs with HTML, CSS, JavaScript, React.js, Next.js and FastAPI. I enjoy turning ideas into practical, end-to-end systems that can retrieve information, use tools, maintain context and interact with users.",
+    "I'm an AI/ML engineer and BSCS student at the University of Lahore. I build and deploy AI-powered applications across classical machine learning, deep learning, anomaly detection, RAG and agentic AI with LangChain, LangGraph, tool calling and MCP.",
+    "I deliver FastAPI and PostgreSQL backends with automated testing and CI/CD pipelines, put them behind React and Next.js interfaces, and have working knowledge of system design. I care about evaluation: RAG and LLM quality should be measured, not guessed.",
   ],
-  progression: [
-    "Python",
-    "Machine Learning",
-    "Deep Learning",
-    "NLP",
-    "Transformers",
-    "Generative AI",
-    "RAG",
-    "Agentic AI",
+  facts: [
+    { label: "Based in", value: "Lahore, Pakistan" },
+    { label: "Studying", value: "BSCS, University of Lahore" },
+    { label: "Experience", value: "AI Intern, Dartsyn" },
+    { label: "Final year project", value: "Electricity theft detection (in progress)" },
   ],
 };
 
 // ---------------------------------------------------------------------
-// Technical Skills — grouped per PORTFOLIO_SPEC.md section 9, plus a
-// Web Development category covering the owner's non-AI stack.
+// Experience & education (from the CV)
 // ---------------------------------------------------------------------
-export type SkillItem = { label: string; icon: SkillIconKey };
-export type SkillCategory = { title: string; categoryIcon: SkillIconKey; items: SkillItem[] };
+export const experience = [
+  {
+    role: "AI Intern",
+    org: "Dartsyn",
+    period: "July 2026 – September 2026",
+  },
+];
+
+export const education = [
+  {
+    degree: "Bachelor of Science in Computer Science (BSCS)",
+    org: "University of Lahore, Pakistan",
+    period: "August 2023 – Present",
+    note: "CGPA 3.06 / 4.00",
+  },
+];
+
+export const finalYearProject = {
+  name: "AI-Based Electricity Theft Detection and Investigation System",
+  status: "Final Year Project, in progress",
+  summary:
+    "Anomaly detection for electricity theft using three models (Isolation Forest, LSTM Autoencoder and MOMENT-Base), with a LangGraph investigation agent, NLP complaint analysis and human auditor approval before any action.",
+};
+
+// Four short facts shown right under the hero: who I am and what I do.
+export const aboutCards = [
+  { icon: "study", label: "Education", title: "BSCS, 7th semester", note: "University of Lahore" },
+  { icon: "work", label: "Experience", title: "AI Intern", note: "Dartsyn · Jul – Sep 2026" },
+  { icon: "build", label: "Doing now", title: "Final year project", note: "AI-Based Electricity Theft Detection and Investigation System, built with LangGraph" },
+  { icon: "focus", label: "What I do", title: "Full-stack AI/ML", note: "RAG, agents, ML models, FastAPI and Next.js" },
+] as const;
+
+// ---------------------------------------------------------------------
+// Technical skills — taken from the CV, grouped. Frontend is listed because
+// the projects and this site use it.
+// ---------------------------------------------------------------------
+export type SkillCategory = {
+  title: string;
+  icon: "ai" | "ml" | "dl" | "eval" | "backend" | "frontend" | "testing" | "system" | "deploy";
+  items: string[];
+};
 
 export const skillCategories: SkillCategory[] = [
   {
+    title: "Generative & Agentic AI",
+    icon: "ai",
+    items: ["LLMs", "LangChain", "LangGraph", "RAG", "Vector Stores", "Embeddings", "AI Agents", "Tool Calling", "MCP"],
+  },
+  {
     title: "Machine Learning",
-    categoryIcon: "machine-learning",
+    icon: "ml",
     items: [
-      { label: "EDA", icon: "eda" },
-      { label: "Feature Engineering", icon: "feature-engineering" },
-      { label: "Linear Regression", icon: "linear-regression" },
-      { label: "Logistic Regression", icon: "logistic-regression" },
-      { label: "K‑Nearest Neighbors (KNN)", icon: "knn" },
-      { label: "Random Forest", icon: "random-forest" },
-      { label: "XGBoost", icon: "xgboost" },
-      { label: "Model Evaluation", icon: "model-evaluation" },
-      { label: "Hyperparameter Tuning", icon: "hyperparameter-tuning" },
-      { label: "SHAP", icon: "shap" },
-      { label: "Optuna", icon: "optuna" },
+      "Linear Regression",
+      "Logistic Regression",
+      "Naive Bayes",
+      "KNN",
+      "Decision Trees",
+      "K-Means",
+      "Random Forest",
+      "XGBoost",
+      "Scikit-learn",
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "EDA",
+      "Feature Engineering",
     ],
   },
   {
     title: "Deep Learning",
-    categoryIcon: "deep-learning",
-    items: [
-      { label: "ANN", icon: "ann" },
-      { label: "CNN", icon: "cnn" },
-      { label: "RNN", icon: "rnn" },
-      { label: "LSTM", icon: "lstm" },
-      { label: "GRU", icon: "gru" },
-      { label: "Transformers", icon: "transformers" },
-      { label: "Self-Attention", icon: "self-attention" },
-      { label: "DistilBERT", icon: "distilbert" },
-      { label: "EfficientNetB0", icon: "efficientnetb0" },
-      { label: "Transfer Learning", icon: "transfer-learning" },
-    ],
+    icon: "dl",
+    items: ["TensorFlow", "Keras", "ANN", "CNN", "RNN", "LSTM", "Transformers"],
   },
   {
-    title: "NLP",
-    categoryIcon: "nlp",
-    items: [
-      { label: "NLP", icon: "nlp" },
-      { label: "TF-IDF", icon: "tf-idf" },
-      { label: "Text Classification", icon: "text-classification" },
-      { label: "Embeddings", icon: "embeddings" },
-      { label: "Semantic Search", icon: "semantic-search" },
-      { label: "Transformer-based NLP", icon: "transformer-based-nlp" },
-    ],
+    title: "Evaluation",
+    icon: "eval",
+    items: ["DeepEval", "LangSmith", "RAG Evaluation", "LLM Evaluation"],
   },
   {
-    title: "Generative AI",
-    categoryIcon: "generative-ai",
-    items: [
-      { label: "LLMs", icon: "llms" },
-      { label: "RAG", icon: "rag" },
-      { label: "LangChain", icon: "langchain" },
-      { label: "LangGraph", icon: "langgraph" },
-      { label: "Prompt Engineering", icon: "prompt-engineering" },
-      { label: "AI Agents", icon: "ai-agents" },
-      { label: "Tool Calling", icon: "tool-calling" },
-      { label: "Memory", icon: "memory" },
-      { label: "Context Management", icon: "context-management" },
-      { label: "Hugging Face", icon: "hugging-face" },
-      { label: "Model APIs", icon: "model-apis" },
-    ],
+    title: "Backend & Databases",
+    icon: "backend",
+    items: ["Python", "FastAPI", "REST APIs", "PostgreSQL", "pgvector", "Indexing", "ACID Transactions"],
   },
   {
-    title: "Agentic AI",
-    categoryIcon: "agentic-ai",
-    items: [
-      { label: "Agents", icon: "agents" },
-      { label: "7 Tools", icon: "seven-tools" },
-      { label: "Booking Agent", icon: "booking-agent" },
-      { label: "HITL", icon: "hitl" },
-      { label: "Tool Calling", icon: "tool-calling" },
-      { label: "LangGraph", icon: "langgraph" },
-    ],
+    title: "Frontend",
+    icon: "frontend",
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS"],
   },
   {
-    title: "Database & Retrieval",
-    categoryIcon: "pgvector",
-    items: [
-      { label: "PostgreSQL", icon: "postgresql" },
-      { label: "pgvector", icon: "pgvector" },
-      { label: "FAISS", icon: "faiss" },
-      { label: "Chroma", icon: "chroma" },
-      { label: "SQL", icon: "sql" },
-      { label: "Vector Databases", icon: "vector-databases" },
-    ],
+    title: "Testing & CI/CD",
+    icon: "testing",
+    items: ["Pytest", "GitHub Actions", "CI/CD", "Test Automation", "Unit Testing", "Integration Testing", "End-to-End Testing"],
   },
   {
-    title: "AI / Developer Tools",
-    categoryIcon: "dev-tools",
-    items: [
-      { label: "Groq", icon: "groq" },
-      { label: "Hugging Face", icon: "hugging-face" },
-      { label: "LangSmith", icon: "langsmith" },
-      { label: "Cloudflare", icon: "cloudflare" },
-      { label: "Git", icon: "git" },
-      { label: "GitHub", icon: "github" },
-      { label: "Docker", icon: "docker" },
-      { label: "FastAPI", icon: "fastapi" },
-      { label: "External APIs", icon: "external-apis" },
-    ],
+    title: "System Design",
+    icon: "system",
+    items: ["HLD", "Caching", "Sharding", "Replication", "Load Balancing", "Kafka", "Load Testing", "Stress Testing"],
   },
   {
-    title: "Multimodal AI",
-    categoryIcon: "vision",
-    items: [
-      { label: "Vision / Image-to-Text", icon: "vision" },
-      { label: "PDF QA", icon: "pdf-qa" },
-      { label: "Voice", icon: "voice" },
-      { label: "Image Generation", icon: "image-generation" },
-    ],
-  },
-  {
-    title: "Web Development",
-    categoryIcon: "web-dev",
-    items: [
-      { label: "HTML", icon: "html" },
-      { label: "CSS", icon: "css" },
-      { label: "JavaScript", icon: "javascript" },
-      { label: "React.js", icon: "react" },
-      { label: "Next.js", icon: "nextjs" },
-    ],
+    title: "Deployment & Tools",
+    icon: "deploy",
+    items: ["Vercel", "Neon Postgres", "Streamlit Cloud", "Git", "GitHub", "VS Code"],
   },
 ];
 
 // ---------------------------------------------------------------------
-// Projects — order and content per PORTFOLIO_SPEC.md sections 11-17.
-// Flow steps with `branches` render as a fan-out/fan-in diagram.
+// Projects — update this array freely; the chatbot's knowledge base and
+// link answers are generated from it. Add `github` / `liveUrl` / `image`
+// when you have them (a project without them simply hides that button).
 // ---------------------------------------------------------------------
 export type FlowStep = { label: string; branches?: string[]; highlight?: boolean };
-export type ProjectStat = { label: string; value: string };
 
 export type Project = {
   slug: string;
-  flagshipLabel?: string;
   name: string;
+  kicker: string;
+  status: string;
   description: string;
-  status?: string;
-  capabilities?: string[];
+  built: string;
+  how: string;
+  problem: string;
   tech: string[];
-  flow: FlowStep[];
-  datasetStats?: ProjectStat[];
-  trainingStats?: ProjectStat[];
-  metrics?: { label: string; value: number; display: string }[];
-  metricsNote?: string;
-  /** Optional screenshot/preview image. No screenshots exist yet for any
-   * project, so cards fall back to an icon-based visual panel — drop a path
-   * here (e.g. "/images/projects/shopagent.png") once one is available. */
+  highlights: { label: string; value: string }[];
   image?: string;
   imageAlt?: string;
-  github: string;
+  /** CSS object-position for wide screenshots, e.g. "left top". */
+  imagePosition?: string;
+  github?: string;
   liveUrl?: string;
-  /** Reserved live-demo subdomain for a project not deployed yet — rendered
-   * as a disabled "Coming Soon" state, never a clickable link. */
-  liveUrlComingSoon?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "shopagent",
-    flagshipLabel: "FLAGSHIP PROJECT",
-    name: "ShopAgent",
-    description:
-      "An agent-based shopping workflow designed to simplify product discovery and booking.",
+    slug: "nexor-ai",
+    name: "Nexor AI",
+    kicker: "Multi-tool AI assistant",
     status: "Built",
-    capabilities: [
-      "Agent",
-      "Product search",
-      "Recommendation / workflow",
-      "Booking Agent",
-      "Human‑in‑the‑Loop (HITL)",
-      "Confirmation / approval",
-      "Action",
-    ],
-    tech: ["Agents", "Booking Agent", "HITL"],
-    flow: [
-      { label: "User" },
-      { label: "ShopAgent", highlight: true },
-      { label: "Product Search" },
-      { label: "Recommendation" },
-      { label: "Booking Agent" },
-      { label: "Human Approval (HITL)" },
-      { label: "Action" },
-    ],
-    github: "https://github.com/bahawal-khan",
-    liveUrl: "https://shopagent.khanova.tech",
-  },
-  {
-    slug: "chatmodel",
-    name: "ChatModel",
     description:
-      "A multimodal agentic AI assistant capable of interacting with users, retrieving information, using external tools and working across text, vision, PDF, voice and image-generation workflows.",
-    tech: ["LangGraph", "RAG", "PostgreSQL", "Tool Calling", "Vision", "PDF QA", "Voice", "Image Generation"],
-    flow: [
-      { label: "User" },
-      {
-        label: "AI Agent",
-        highlight: true,
-        branches: [
-          "RAG",
-          "Search / External Tools",
-          "Vision",
-          "PDF QA",
-          "Voice",
-          "Image Generation",
-        ],
-      },
-      { label: "PostgreSQL / Memory" },
+      "Multi-tool AI assistant: search, document Q&A, file and image generation in one chat.",
+    built:
+      "Integrates 7+ tools: web search, weather, calculator, Wikipedia, YouTube video search, URL content extraction, and PDF, Word and image generation, plus speech-to-text and image understanding.",
+    how: "A LangGraph/LangChain agent with tool calling routes each request to the right tool. RAG over uploaded documents uses pgvector embeddings, chat history persists in PostgreSQL, and sign-in uses SMTP email codes. React frontend, FastAPI backend.",
+    problem: "Replaces switching between separate tools for search, calculation, document Q&A and file creation.",
+    tech: ["React", "FastAPI", "LangGraph", "LangChain", "Groq", "PostgreSQL", "pgvector"],
+    highlights: [
+      { label: "Tools", value: "7+" },
+      { label: "Memory", value: "Postgres" },
+      { label: "RAG", value: "pgvector" },
     ],
-    datasetStats: [{ label: "External tools", value: "7" }],
-    github: "https://github.com/bahawal-khan",
-    liveUrl: "https://nexor-ai.khanova.tech",
-  },
-  {
-    slug: "customer-assistant",
-    name: "Customer Assistant",
-    description:
-      "An NLP/RAG support system that classifies incoming queries and retrieves grounded answers — transformer-based classification paired with embedding retrieval over a Postgres/pgvector-oriented store.",
-    status: "Built",
-    tech: ["DistilBERT", "RAG", "Embeddings", "pgvector", "FastAPI"],
-    flow: [
-      { label: "Support Query" },
-      { label: "DistilBERT Classification", highlight: true },
-      { label: "Embedding Retrieval (pgvector)" },
-      { label: "Grounded Response" },
-    ],
-    datasetStats: [
-      { label: "Training rows", value: "21,430" },
-      { label: "Test rows", value: "2,699" },
-      { label: "Classes", value: "27" },
-    ],
-    trainingStats: [
-      { label: "Base model", value: "distilbert-base-uncased" },
-      { label: "Best val. macro F1", value: "0.9982" },
-    ],
-    github: "https://github.com/bahawal-khan",
-    liveUrl: "https://customer-support.khanova.tech",
+    image: "/images/project-chatmodel.webp",
+    imageAlt: "Nexor AI chat generating an image from a text prompt",
+    github: "https://github.com/bahawal-khan/Nexor-ai",
   },
   {
     slug: "plantcare-ai",
     name: "PlantCare AI",
-    description:
-      "A deep learning model fine-tuned to detect plant diseases from images across the PlantVillage dataset — a real agricultural use case, trained end-to-end on CPU.",
+    kicker: "Plant disease detection",
     status: "Built",
-    tech: ["EfficientNetB0", "Transfer Learning", "PlantVillage Dataset"],
-    flow: [
-      { label: "PlantVillage Dataset" },
-      { label: "EfficientNetB0 (Transfer Learning)", highlight: true },
-      { label: "Stage 1 Fine-Tuning" },
-      { label: "Stage 2 Fine-Tuning" },
-      { label: "Disease Classification (38 classes)" },
-    ],
-    datasetStats: [
-      { label: "Training images", value: "54,305" },
+    description:
+      "Detects plant diseases from a leaf photo and explains each prediction with Grad-CAM.",
+    built: "Classifies plant diseases across 38 classes, reaching 98.64% validation accuracy on 54,305 images.",
+    how: "Fine-tuned EfficientNetB0 in two stages, served through FastAPI and Next.js, with Grad-CAM heatmaps that explain each prediction. Trained CPU-only in about 21 hours.",
+    problem: "Helps farmers identify crop diseases early, with visual evidence they can trust.",
+    tech: ["EfficientNetB0", "Grad-CAM", "FastAPI", "Next.js", "Transfer Learning"],
+    highlights: [
+      { label: "Accuracy", value: "98.64%" },
       { label: "Classes", value: "38" },
+      { label: "Images", value: "54,305" },
     ],
-    trainingStats: [
-      { label: "Stage 1 best val. accuracy", value: "97.00%" },
-      { label: "Stage 2 best val. accuracy", value: "98.64%" },
-      { label: "Training hardware", value: "CPU-only" },
-      { label: "Total training time", value: "~21 hours" },
+    image: "/images/project-plantcare-ai.webp",
+    imageAlt: "PlantCare AI: uploaded leaf, Grad-CAM heatmap and disease prediction",
+    github: "https://github.com/bahawal-khan/plantcare-ai",
+  },
+  {
+    slug: "rag-evaluator",
+    name: "Automated RAG Evaluation",
+    kicker: "Document RAG Evaluator",
+    status: "Live",
+    description:
+      "Cited-answer RAG app that scores its own answer quality with DeepEval.",
+    built: "Cited-answer RAG app supporting 6 LLM providers, deployed live on Streamlit Cloud.",
+    how: "Hybrid retrieval (dense + BM25 + reranker), then automated DeepEval evaluation across 4 metric groups (retrieval, answer quality, safety, scope) with golden datasets and PDF reports.",
+    problem: "Gives users sourced answers from their documents and shows how good those answers actually are.",
+    tech: ["Python", "Streamlit", "Chroma", "BM25", "DeepEval"],
+    highlights: [
+      { label: "LLMs", value: "6" },
+      { label: "Metrics", value: "4 groups" },
+      { label: "Retrieval", value: "Hybrid" },
     ],
-    github: "https://github.com/bahawal-khan",
-    liveUrl: "https://plantcare.khanova.tech",
+    image: "/images/project-rag-evaluator.webp",
+    imageAlt: "Document RAG Assistant with hybrid search, cited answers and golden dataset generation",
+    imagePosition: "left top",
+    github: "https://github.com/bahawal-khan/document-rag-evaluator",
   },
   {
     slug: "churnai",
     name: "ChurnAI",
-    description:
-      "An end-to-end machine learning pipeline predicting customer churn, comparing multiple models before selecting a winner on real test data.",
+    kicker: "Customer churn prediction",
     status: "Built",
-    tech: ["Logistic Regression", "Random Forest", "HistGradientBoostingClassifier", "ANN"],
-    flow: [
-      { label: "Customer Data (21,043 rows)" },
-      { label: "9 Engineered Features" },
-      {
-        label: "Model Comparison",
-        branches: [
-          "Logistic Regression",
-          "Random Forest",
-          "HistGradientBoostingClassifier",
-          "ANN",
-        ],
-      },
-      { label: "Random Forest Selected (threshold 0.37)", highlight: true },
-      { label: "Churn Prediction" },
-    ],
-    datasetStats: [
+    description:
+      "Churn prediction pipeline that compares four models on 21,043 rows.",
+    built: "Compared Logistic Regression, Random Forest, HistGradientBoosting and an ANN on 21,043 rows with 9 engineered features, and selected Random Forest.",
+    how: "A decision threshold of 0.37 gives a recall-leaning operating point on the held-out test set. The pipeline ships with 131 passing pytest tests.",
+    problem: "Flags customers likely to churn so retention effort can go where it matters.",
+    tech: ["Scikit-learn", "Random Forest", "HistGradientBoosting", "ANN", "Pytest"],
+    highlights: [
+      { label: "Recall", value: "0.82" },
+      { label: "ROC-AUC", value: "0.7777" },
       { label: "Rows", value: "21,043" },
-      { label: "Engineered features", value: "9" },
-      { label: "Decision threshold", value: "0.37" },
     ],
-    metrics: [
-      { label: "Accuracy", value: 0.6585, display: "0.6585" },
-      { label: "Precision", value: 0.4654, display: "0.4654" },
-      { label: "Recall", value: 0.82, display: "0.8200" },
-      { label: "F1", value: 0.5938, display: "0.5938" },
-      { label: "ROC-AUC", value: 0.7777, display: "0.7777" },
-      { label: "PR-AUC", value: 0.593, display: "0.5930" },
+    image: "/images/project-churnai.webp",
+    imageAlt: "ChurnAI prediction page showing churn probability and top reasons",
+    github: "https://github.com/bahawal-khan/churn-ai",
+  },
+  {
+    slug: "bankpulse",
+    name: "BankPulse",
+    kicker: "Bank term deposit prediction",
+    status: "Live",
+    description:
+      "Scores each customer's chance of subscribing to a term deposit before the bank calls.",
+    built:
+      "Classification model on the UCI Bank Marketing dataset (45,211 customer records) that handles class imbalance and ranks customers by predicted probability, plus a web app with explanations for every score.",
+    how: "Python, Scikit-learn and XGBoost with Pandas for the data work; scores are explained with SHAP in the web app.",
+    problem: "Lets the bank call only high-probability customers, cutting wasted calls and improving campaign conversion.",
+    tech: ["Python", "Scikit-learn", "XGBoost", "Pandas", "SHAP"],
+    highlights: [
+      { label: "Records", value: "45,211" },
+      { label: "ROC-AUC", value: "0.81" },
+      { label: "Model", value: "XGBoost" },
     ],
-    metricsNote: "Final test metrics — Random Forest, threshold 0.37.",
-    github: "https://github.com/bahawal-khan",
-    liveUrl: "https://churnai.khanova.tech",
+    image: "/images/project-bankpulse.webp",
+    imageAlt: "BankPulse landing page: know who will say yes before you pick up the phone",
+    imagePosition: "left top",
+    github: "https://github.com/bahawal-khan/bankpulse-ml-project",
   },
 ];
 
 // ---------------------------------------------------------------------
-// Technical Journey — scroll-driven timeline (section 19). Sub-labels are
-// pulled directly from the approved skills list, nothing invented.
+// System Design — real design notes, not a generic technology map.
 // ---------------------------------------------------------------------
-export const journeyStages = [
-  { title: "Classical ML", detail: "EDA, feature engineering, regression, ensemble models" },
-  { title: "Deep Learning", detail: "ANN, CNN, RNN, LSTM, GRU, transfer learning" },
-  { title: "NLP", detail: "TF-IDF, text classification, embeddings, semantic search" },
-  { title: "Transformers", detail: "Self-attention, DistilBERT, transformer-based NLP" },
-  { title: "Generative AI", detail: "LLMs, LangChain, prompt engineering, model APIs" },
-  { title: "RAG", detail: "Retrieval pipelines, vector databases, context management" },
-  { title: "Agentic AI", detail: "LangGraph agents, tool calling, memory, HITL" },
-];
+export type DesignStep = { step: string; note: string };
+export type DesignStudy = { id: string; title: string; summary: string; flow: DesignStep[] };
 
-// ---------------------------------------------------------------------
-// Engineering / Architecture section (section 20) — explanatory diagram.
-// ---------------------------------------------------------------------
-export const architecture = {
-  root: "AI / ML",
-  rootBranches: ["Classical ML", "Deep Learning", "NLP"],
-  mid: "Generative AI",
-  midBranches: ["LLMs", "RAG", "LangChain", "LangGraph"],
-  leaf: "Agentic AI",
-  leafBranches: ["Tools", "Memory", "HITL", "External APIs"],
-  sink: "PostgreSQL / Vector Retrieval",
+export const systemDesign = {
+  title: "How my projects work inside",
+  description: "What happens behind the screen, step by step.",
+  studies: [
+    {
+      id: "portfolio",
+      title: "This portfolio",
+      summary: "What happens when you open this website or send me a message.",
+      flow: [
+        { step: "Browser", note: "Visitor opens the page or the chat" },
+        { step: "Next.js on Vercel", note: "Serves the site and the API routes" },
+        { step: "Groq and Resend", note: "Write chat replies, send contact emails" },
+        { step: "Neon Postgres", note: "Stores chats, messages and rate limits" },
+      ],
+    },
+    {
+      id: "assistant",
+      title: "AI assistant",
+      summary: "What happens when you type a question in the chat on this site.",
+      flow: [
+        { step: "Visitor message", note: "Typed in the chat widget" },
+        { step: "Guardrails", note: "Rate limits and topic rules" },
+        { step: "Verified knowledge", note: "Answers only from my CV and projects" },
+        { step: "Groq LLM", note: "Streams the reply word by word" },
+        { step: "Email relay", note: "Sent only after the visitor says yes" },
+      ],
+    },
+    {
+      id: "nexor",
+      title: "Nexor AI",
+      summary: "What happens when someone gives Nexor AI a task.",
+      flow: [
+        { step: "React app", note: "User sends a request" },
+        { step: "FastAPI", note: "Receives it and loads the chat history" },
+        { step: "LangGraph agent", note: "Decides which tool to use" },
+        { step: "7+ tools", note: "Search, weather, files, images and more" },
+        { step: "PostgreSQL + pgvector", note: "Saves memory and document vectors" },
+      ],
+    },
+    {
+      id: "rag-evaluation",
+      title: "RAG evaluation",
+      summary: "What happens when someone uploads files and asks a question.",
+      flow: [
+        { step: "Documents", note: "PDF, DOCX or TXT files" },
+        { step: "Hybrid retrieval", note: "Dense search, BM25 and a reranker" },
+        { step: "Cited answer", note: "Any of 6 LLM providers" },
+        { step: "DeepEval", note: "Scores retrieval, quality, safety and scope" },
+        { step: "PDF report", note: "Results against golden datasets" },
+      ],
+    },
+  ] satisfies DesignStudy[],
 };
 
 // ---------------------------------------------------------------------
 // Contact
 // ---------------------------------------------------------------------
 export const contact = {
-  headline: "Let's build something intelligent.",
-  text: "Have an AI project, idea, or opportunity?",
+  headline: "Let's build something useful.",
+  text: "Have a project or an opportunity? Send a message.",
 };
 
 // ---------------------------------------------------------------------
 // Navigation
 // ---------------------------------------------------------------------
 export const navLinks = [
-  { href: "#top", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
-  { href: "#journey", label: "Journey" },
+  { href: "#skills", label: "Skills" },
+  { href: "#system-design", label: "System Design" },
+  { href: "#cv", label: "CV" },
   { href: "#contact", label: "Contact" },
 ];
