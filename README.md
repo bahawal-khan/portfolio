@@ -23,6 +23,16 @@ npm run dev
 
 `GET /api/health` reports which integrations are configured (booleans only).
 
+## Tests
+
+```bash
+npm test               # unit + security tests (Vitest)
+npm run test:security  # security tests + secret/dependency scan
+npm run build && npm run test:e2e   # browser tests (Playwright)
+```
+
+Run `npx playwright install chromium` once before the browser tests.
+
 ## Deploy to Vercel (free Hobby plan)
 
 1. Create a free **Neon** project and copy the **pooled** connection string.
@@ -41,6 +51,7 @@ npm run dev
 | `src/components/sections/*` | Page sections |
 | `src/app/api/*` | Chat, contact and health route handlers |
 | `src/lib/server/*` | Neon client + schema, rate limiting, Groq streaming client, email, assistant knowledge/persona |
+| `tests/*` | Unit, security and end-to-end tests |
 
 ## Assistant design (short version)
 
