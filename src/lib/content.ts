@@ -166,7 +166,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "System Design",
     icon: "system",
-    items: ["HLD", "Caching", "Sharding", "Replication", "Load Balancing", "Kafka", "Load Testing", "Stress Testing"],
+    items: ["HLD", "Caching", "Sharding", "Replication", "Load Balancing", "Kafka", "CDN", "Message Queues"],
   },
   {
     title: "Deployment & Tools",
