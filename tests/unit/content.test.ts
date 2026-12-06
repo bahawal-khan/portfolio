@@ -77,14 +77,14 @@ describe("skills", () => {
 
   it("does not claim skills the owner excluded", () => {
     const all = skillCategories.flatMap((c) => c.items).join(" ").toLowerCase();
-    for (const banned of ["hostinger", "azure", "microsoft office", "word", "excel"]) {
+    for (const banned of ["microsoft office", "word", "excel"]) {
       expect(all).not.toContain(banned);
     }
   });
 
   it("includes the key resume skills", () => {
     const all = skillCategories.flatMap((c) => c.items);
-    for (const s of ["XGBoost", "LangGraph", "FastAPI", "TensorFlow", "Pytest", "Kafka", "DeepEval", "pgvector"]) {
+    for (const s of ["XGBoost", "LangGraph", "FastAPI", "TensorFlow", "Pytest", "Kafka", "DeepEval", "pgvector", "Supabase", "Hostinger", "Azure", "Load Testing", "Stress Testing"]) {
       expect(all).toContain(s);
     }
   });

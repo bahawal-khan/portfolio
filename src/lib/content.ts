@@ -161,7 +161,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Testing & CI/CD",
     icon: "testing",
-    items: ["Pytest", "GitHub Actions", "CI/CD", "Test Automation", "Unit Testing", "Integration Testing", "End-to-End Testing"],
+    items: ["Pytest", "GitHub Actions", "CI/CD", "Test Automation", "Unit Testing", "Integration Testing", "End-to-End Testing", "Load Testing", "Stress Testing"],
   },
   {
     title: "System Design",
@@ -171,7 +171,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Deployment & Tools",
     icon: "deploy",
-    items: ["Vercel", "Neon Postgres", "Streamlit Cloud", "Git", "GitHub", "VS Code"],
+    items: ["Vercel", "Supabase", "Neon Postgres", "Hostinger", "Azure", "Streamlit Cloud", "Git", "GitHub", "VS Code"],
   },
 ];
 

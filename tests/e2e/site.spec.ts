@@ -160,10 +160,9 @@ test.describe("content", () => {
     await page.goto("/");
     const skills = page.locator("#skills");
     await expect(skills.locator("h3")).toHaveCount(9);
-    for (const s of ["XGBoost", "LSTM", "Pytest", "Kafka", "pgvector", "DeepEval"]) {
+    for (const s of ["XGBoost", "LSTM", "Pytest", "Kafka", "pgvector", "DeepEval", "Supabase", "Hostinger", "Azure"]) {
       await expect(skills.getByText(s, { exact: true })).toBeVisible();
     }
-    await expect(skills).not.toContainText(/hostinger|azure/i);
   });
 
   test("system design: every card is a numbered list of steps", async ({ page }) => {

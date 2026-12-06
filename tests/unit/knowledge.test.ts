@@ -25,8 +25,12 @@ describe("chatbot knowledge base", () => {
 
   it("does not contain removed or excluded claims", () => {
     expect(K).not.toContain("bankpulse-app.vercel.app");
-    expect(K.toLowerCase()).not.toContain("hostinger");
-    expect(K.toLowerCase()).not.toContain("azure");
+  });
+
+  it("lists the deployment platforms from the skills", () => {
+    for (const d of ["Vercel", "Supabase", "Neon", "Hostinger", "Azure"]) {
+      expect(K).toContain(d);
+    }
   });
 
   it("stays small enough for the free Groq token-per-minute limit", () => {
