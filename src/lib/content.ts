@@ -1,7 +1,7 @@
 // Single source of truth for everything the site shows — and for what the
 // AI assistant is allowed to say (see src/lib/server/knowledge.ts, which is
 // generated from this file). Update a fact here and both stay in sync.
-// Facts come from the CV (public/documents/Bahawal_Khan_CV.pdf). Do not
+// Facts come from the resume (public/documents/Bahawal_Khan_Resume.pdf). Do not
 // invent data: metrics, links and copy must be real or clearly marked.
 
 export const owner = {
@@ -17,8 +17,8 @@ export const owner = {
 };
 
 export const resume = {
-  resumeHref: "/documents/Bahawal_Khan_CV.pdf",
-  fileName: "Bahawal_Khan_CV.pdf",
+  resumeHref: "/documents/Bahawal_Khan_Resume.pdf",
+  fileName: "Bahawal_Khan_Resume.pdf",
   updated: "2026",
 };
 
@@ -68,7 +68,7 @@ export const about = {
 };
 
 // ---------------------------------------------------------------------
-// Experience & education (from the CV)
+// Experience & education (from the resume)
 // ---------------------------------------------------------------------
 export const experience = [
   {
@@ -103,7 +103,7 @@ export const aboutCards = [
 ] as const;
 
 // ---------------------------------------------------------------------
-// Technical skills — taken from the CV, grouped. Frontend is listed because
+// Technical skills — taken from the resume, grouped. Frontend is listed because
 // the projects and this site use it.
 // ---------------------------------------------------------------------
 export type SkillCategory = {
@@ -336,7 +336,7 @@ export const systemDesign = {
       flow: [
         { step: "Visitor message", note: "Typed in the chat widget" },
         { step: "Guardrails", note: "Rate limits and topic rules" },
-        { step: "Verified knowledge", note: "Answers only from my CV and projects" },
+        { step: "Verified knowledge", note: "Answers only from my resume and projects" },
         { step: "Groq LLM", note: "Streams the reply word by word" },
         { step: "Email relay", note: "Sent only after the visitor says yes" },
       ],
@@ -384,6 +384,6 @@ export const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#system-design", label: "System Design" },
-  { href: "#cv", label: "CV" },
+  { href: "#resume", label: "Resume" },
   { href: "#contact", label: "Contact" },
 ];

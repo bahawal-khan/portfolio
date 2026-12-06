@@ -130,7 +130,7 @@ src/
 ├── components/
 │   ├── chat/           assistant widget and message bubbles
 │   ├── layout/         header and footer
-│   ├── sections/       hero, about, projects, skills, system design, CV, contact
+│   ├── sections/       hero, about, projects, skills, system design, resume, contact
 │   └── ui/             buttons, headings, scroll effects, theme toggle
 └── lib/
     ├── content.ts      single source of truth for the site and the assistant

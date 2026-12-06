@@ -79,8 +79,8 @@ export function Contact() {
               <ContactLink
                 href={resume.resumeHref}
                 icon={<LuFileText className="h-5 w-5" aria-hidden="true" />}
-                label="CV"
-                value="Download CV (PDF)"
+                label="Resume"
+                value="Download Resume (PDF)"
                 external={false}
               />
               <p className="mt-2 px-1 text-caption text-text-faint">

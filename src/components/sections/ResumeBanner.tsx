@@ -4,9 +4,9 @@ import { Container } from "@/components/ui/Container";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { owner, resume } from "@/lib/content";
 
-export function CvBanner() {
+export function ResumeBanner() {
   return (
-    <section id="cv" className="border-t border-border py-20 sm:py-24">
+    <section id="resume" className="border-t border-border py-20 sm:py-24">
       <Container>
         <ScrollReveal>
           <div className="surface-card surface-card-interactive group flex flex-col items-start gap-6 rounded-2xl p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
@@ -15,7 +15,7 @@ export function CvBanner() {
                 <LuFileText className="h-7 w-7" aria-hidden="true" />
               </span>
               <div>
-                <h2 className="font-display text-h2 font-medium text-text">Updated CV</h2>
+                <h2 className="font-display text-h2 font-medium text-text">Resume</h2>
                 <p className="mt-1 text-body text-text-muted">
                   {owner.name} · {owner.role} · PDF
                 </p>

@@ -59,7 +59,7 @@ export function Hero() {
             </Button>
             <Button href={resume.resumeHref} variant="secondary" download>
               <LuDownload className="h-4 w-4" aria-hidden="true" />
-              Download CV
+              Download Resume
             </Button>
           </motion.div>
 

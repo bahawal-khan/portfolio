@@ -82,7 +82,7 @@ describe("skills", () => {
     }
   });
 
-  it("includes the key CV skills", () => {
+  it("includes the key resume skills", () => {
     const all = skillCategories.flatMap((c) => c.items);
     for (const s of ["XGBoost", "LangGraph", "FastAPI", "TensorFlow", "Pytest", "Kafka", "DeepEval", "pgvector"]) {
       expect(all).toContain(s);

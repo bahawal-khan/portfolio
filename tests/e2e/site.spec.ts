@@ -16,11 +16,11 @@ test.describe("page basics", () => {
 
   test("shows every section in order", async ({ page }) => {
     await page.goto("/");
-    for (const id of ["about", "projects", "skills", "system-design", "cv", "contact"]) {
+    for (const id of ["about", "projects", "skills", "system-design", "resume", "contact"]) {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
     const order = await page.evaluate(() =>
-      ["about", "projects", "skills", "system-design", "cv", "contact"].map(
+      ["about", "projects", "skills", "system-design", "resume", "contact"].map(
         (id) => document.getElementById(id)!.getBoundingClientRect().top + window.scrollY
       )
     );
@@ -44,9 +44,9 @@ test.describe("page basics", () => {
     expect(total).toBeGreaterThanOrEqual(7);
   });
 
-  test("the CV file downloads as a PDF", async ({ page, request }) => {
+  test("the resume file downloads as a PDF", async ({ page, request }) => {
     await page.goto("/");
-    const href = await page.getByRole("link", { name: /Download CV/ }).first().getAttribute("href");
+    const href = await page.getByRole("link", { name: /Download Resume/ }).first().getAttribute("href");
     const res = await request.get(href!);
     expect(res.status()).toBe(200);
     expect(res.headers()["content-type"]).toContain("pdf");
@@ -156,7 +156,7 @@ test.describe("content", () => {
     await expect(about).toContainText("Electricity Theft Detection and Investigation System");
   });
 
-  test("skills: nine groups including the full CV lists", async ({ page }) => {
+  test("skills: nine groups including the full resume lists", async ({ page }) => {
     await page.goto("/");
     const skills = page.locator("#skills");
     await expect(skills.locator("h3")).toHaveCount(9);

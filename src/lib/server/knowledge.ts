@@ -67,7 +67,7 @@ ${design}
 - LinkedIn: ${owner.linkedin}
 - Email: ${owner.email}
 - Phone: ${owner.phone}
-- CV (PDF, download from the site): ${resume.resumeHref}
+- Resume (PDF, download from the site): ${resume.resumeHref}
 - Contact form: the "Contact" section of this page
 `;
 }
